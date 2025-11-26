@@ -52,7 +52,6 @@ const Calendar = ({ date }: CalendarProps) => {
       return true;
 
     if (!selectedDate) return false;
-
     if (
       currentDate.getFullYear() == selectedDate.getFullYear() &&
       currentDate.getMonth() == selectedDate.getMonth() &&
@@ -95,7 +94,7 @@ const Calendar = ({ date }: CalendarProps) => {
           ))}
           {Array.from({ length: daysInMonth }).map((_, index) => (
             <div
-              key={index}
+              key={`${currentDate.getFullYear()}-${currentDate.getMonth()}-${index + 1}`}
               className={`cal-box hover:bg-gray-200 cursor-pointer flex items-center justify-center box-border
                 ${highlightSelectedDate(index + 1) ? "selected" : ""} `}
               onClick={() => handleDateSelect(index + 1)}
